@@ -1,19 +1,18 @@
 # Exploratory Data Analysis & Board Reporting (PLP Data Analysis — Assignment 4)
 
 This repository contains two end-to-end data analysis deliverables:
-
-1. **Engagement 1 (`student_eda.ipynb`):** Exploratory Data Analysis (EDA) of 1,200 secondary school students (`seed = 55`) to guide the County Education Office's learner-support budget proposal.
-2. **Engagement 2 (`board_report.ipynb` & `dashboard.md`):** An executive one-page H1 2026 sales performance board report and live Looker Studio dashboard for **Duka Electronics** (`seed = 2026`).
+1. **Engagement 1 (`student_eda.ipynb`):** Exploratory Data Analysis (EDA) of 1,200 secondary school students (`student_performance.csv`, `seed = 55`) to guide the County Education Office learner-support budget proposal.
+2. **Engagement 2 (`board_report.ipynb` & `dashboard.md`):** An executive one-page H1 2026 sales performance board report and live Looker Studio dashboard for **Duka Electronics** (`duka_sales.csv`, `seed = 2026`).
 
 ---
 
 ## Engagement 1: Five Key EDA Insights
 
-1. **Study Hours Drive Academic Performance:** Weekly `study_hours` shows the strongest positive association with `average_score`, with every additional hour of weekly study lifting expected average scores along a clear upward linear trend (though association does not prove causation).
-2. **Attendance Reinforces Achievement:** Higher `attendance_pct` consistently correlates with stronger results across Mathematics, English, and Science, whereas chronic absenteeism clusters heavily inside the `At Risk` (< 60) band.
-3. **Persistent School-Type Performance Gap:** Students in Private and Public Boarding schools outperform peers in Public Day schools, and multivariate pivot tables confirm this gap persists even within the same study-hour quartiles and attendance bands.
-4. **Geographic Concentration of At-Risk Learners:** `At Risk` learners are disproportionately concentrated in under-resourced counties and Public Day schools, identifying clear priority targets for remedial funding.
-5. **Subject-Wide Consistency:** Mathematics, English, and Science scores correlate strongly with one another, indicating that struggling learners face cross-curricular academic barriers rather than isolated single-subject deficits.
+1. **Study Hours Show the Strongest Behavioral Link to Performance:** Weekly `study_hours` correlates strongly with `average_score`, with an OLS trend-line slope of **1.18 points per additional weekly study hour** ($R^2 = 0.471$, explaining 47.1% of score variance), though association does not prove causation.
+2. **Attendance Reinforces Achievement:** Higher `attendance_pct` consistently correlates with stronger results across Mathematics, English, and Science, whereas low attendance (`<=80%`) concentrates heavily inside the `At Risk` (< 60) band (7.8% of all learners overall).
+3. **Persistent 10-Point School-Type Gap:** Private schools average **77.2**, outperforming Public Boarding (**72.1**) by 5.1 points and Public Day (**67.2**) by 10.0 points; multivariate pivot tables confirm this gap persists even within the same study-hour quartiles and attendance bands.
+4. **Kisumu Has the Highest Share of At-Risk Learners:** **Kisumu** leads all six counties with **13.2%** of students in the `At Risk` band (more than triple Machakos at 4.2%, followed by Kiambu and Nakuru at 8.0%), identifying Kisumu Public Day schools as the top priority for remedial funding.
+5. **Subject-Wide Consistency:** Mathematics, English, and Science scores correlate tightly with one another, indicating that struggling learners face cross-curricular academic barriers rather than isolated single-subject deficits.
 
 ---
 
@@ -27,24 +26,9 @@ In the first half of 2026, Duka Electronics processed 1,000 customer orders acro
 
 ---
 
-## Repository Structure
+## How to Run
 
-```text
-plp-da-a4-student-eda-and-board-report/
-├── student_eda.ipynb              # Engagement 1: 5-step EDA, pivot tables, trend line & insights
-├── board_report.ipynb             # Engagement 2: SCR storyboard, chart makeover & board report
-├── dashboard.md                   # Interactive Looker Studio dashboard link & screenshots
-├── generate_data.py               # Reproducible dataset generators (seed 55 & seed 2026)
-├── requirements.txt               # Python dependencies
-├── README.md                      # Project documentation, 5 EDA insights & Board Summary
-├── figures/                       # Saved EDA charts, before/after makeover & dashboard views
-│   ├── bar_county_at_risk.png
-│   ├── box_score_by_school_type.png
-│   ├── hist_average_score.png
-│   ├── before.png
-│   ├── after.png
-│   ├── dashboard_overview.png
-│   └── dashboard_filtered.png
-└── reports/
-    └── duka_board_report.png      # Single-page H1 2026 executive board report
-```
+1. Install dependencies: `pip install -r requirements.txt`
+2. Generate datasets (optional, as CSVs are included): `python generate_data.py`
+3. Open and run `student_eda.ipynb` and `board_report.ipynb` from top to bottom.
+4. View the live Looker Studio dashboard and filter screenshots in [`dashboard.md`](dashboard.md).
